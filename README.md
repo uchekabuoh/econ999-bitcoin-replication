@@ -59,8 +59,6 @@ From the repository root, run `do stata/replicate.do`. The log goes to `output/s
 
 **Why some standard errors differ.** The AR and MA roots nearly cancel (−0.86 and 0.76 in Table 4), so the likelihood is almost flat in those directions. Python and Stata compute the robust (sandwich) covariance matrix with different numerical derivatives, and in a flat region that changes the AR, MA and σ standard errors noticeably. The regressor standard errors barely change. The published tables report Stata's values. One consequence: the Wikipedia coefficient has p = 0.098 in Stata and p = 0.105 in Python, so its single star depends on the software.
 
-**Correction to the original analysis.** The original do-file included a regressor named `R2`, which the first version of the paper reported as the square of the bond yield. In `Data.dta`, however, `R2` is the Bank of Canada's overnight money market financing rate (the square of the yield is `R22`). Table 4 is reproduced exactly with the overnight rate and not with the squared yield, so the revised paper labels the row correctly. The coefficient is small and not significant either way, so the conclusions do not change.
-
 ## Data sources
 
 | Variable (paper) | Column in `Data.dta` | Source and series | Use | Link |
