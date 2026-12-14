@@ -1,0 +1,153 @@
+{
+  "table1": [
+    {
+      "Variable": "Real return bond yield, long-term (%)",
+      "Obs": 605,
+      "Mean": 0.4801955371008886,
+      "Std. dev.": 0.5797661490916014,
+      "Skewness": 0.4490611446961684,
+      "Kurtosis": 1.720265196935495
+    },
+    {
+      "Variable": "Bitcoin price (log)",
+      "Obs": 605,
+      "Mean": 10.379297612718315,
+      "Std. dev.": 0.5967692698277476,
+      "Skewness": -0.44000886980081877,
+      "Kurtosis": 2.1670546768039616
+    },
+    {
+      "Variable": "Average price of other crypto-assets (CAD)",
+      "Obs": 605,
+      "Mean": 252.59158802505368,
+      "Std. dev.": 152.87056477681728,
+      "Skewness": 0.4817600838255531,
+      "Kurtosis": 2.402125375459627
+    },
+    {
+      "Variable": "My Wallet number of users (log)",
+      "Obs": 605,
+      "Mean": 18.082017772453877,
+      "Std. dev.": 0.20156410301238287,
+      "Skewness": -0.8863429404860959,
+      "Kurtosis": 2.289786591412986
+    },
+    {
+      "Variable": "Wikipedia page views (log)",
+      "Obs": 605,
+      "Mean": 9.171611360281952,
+      "Std. dev.": 0.5423849657244492,
+      "Skewness": 0.8078470092571789,
+      "Kurtosis": 2.925493016102542
+    },
+    {
+      "Variable": "Bitcoin supply (log)",
+      "Obs": 605,
+      "Mean": 16.751282677768675,
+      "Std. dev.": 0.01671348110471268,
+      "Skewness": -0.028762857702183432,
+      "Kurtosis": 1.852253317724306
+    },
+    {
+      "Variable": "USD-CAD (USD per CAD)",
+      "Obs": 605,
+      "Mean": 0.7677120411691587,
+      "Std. dev.": 0.030022246294413246,
+      "Skewness": -0.20282766930589619,
+      "Kurtosis": 2.2317316311493425
+    }
+  ],
+  "adf": {
+    "log Bitcoin price": {
+      "t_stat": -1.5681928877568778,
+      "p_value": 0.4995487162367845,
+      "n": 434
+    },
+    "Bitcoin log return": {
+      "t_stat": -20.00913566077011,
+      "p_value": 0.0,
+      "n": 271
+    }
+  },
+  "arima010": {
+    "params": {
+      "Constant": 0.0017752694967521684
+    },
+    "se": {
+      "Constant": 0.0021360026404309072
+    },
+    "p": {
+      "Constant": 0.4059071693278562
+    },
+    "sigma": 0.04449863123520217,
+    "sigma_se": 0.0020528222274005603,
+    "llf": 734.9175115194093,
+    "n": 434,
+    "bic": -1457.6889339706179
+  },
+  "arima111": {
+    "params": {
+      "Constant": 0.0016015193702818642,
+      "AR(1)": -0.8032620082707108,
+      "MA(1)": 0.6744474153087366
+    },
+    "se": {
+      "Constant": 0.0019927863320944395,
+      "AR(1)": 0.17595133586232775,
+      "MA(1)": 0.21796999910471845
+    },
+    "p": {
+      "Constant": 0.4215943158800468,
+      "AR(1)": 4.98897101319784e-06,
+      "MA(1)": 0.001973302315596781
+    },
+    "sigma": 0.043442680962957295,
+    "sigma_se": 0.002117048699894487,
+    "llf": 740.2949403313035,
+    "n": 434,
+    "bic": -1456.2977025262053
+  },
+  "armax": {
+    "params": {
+      "Real return bond yield, long-term": -0.05519210822075532,
+      "Overnight money market financing rate": 0.013726689795245044,
+      "Average price of other crypto-assets": 0.001861291023394228,
+      "My Wallet number of users": 5.764944520387686,
+      "Wikipedia page views": 0.02331891982318027,
+      "Bitcoin supply": -4.35716312988527,
+      "USD-CAD": -0.11763507140486648,
+      "Constant": -0.0005404397730881048,
+      "AR(1)": -0.8613873171907169,
+      "MA(1)": 0.755104927071777
+    },
+    "se": {
+      "Real return bond yield, long-term": 0.06790624232620004,
+      "Overnight money market financing rate": 0.009665520293877534,
+      "Average price of other crypto-assets": 0.00019574473091411474,
+      "My Wallet number of users": 2.494178790995979,
+      "Wikipedia page views": 0.014371221068857316,
+      "Bitcoin supply": 222.26955399592705,
+      "USD-CAD": 0.39635434558637,
+      "Constant": 0.009744354929869185,
+      "AR(1)": 0.13976949895438068,
+      "MA(1)": 0.17419370151594574
+    },
+    "p": {
+      "Real return bond yield, long-term": 0.4163503471039991,
+      "Overnight money market financing rate": 0.15555795915176196,
+      "Average price of other crypto-assets": 0.0,
+      "My Wallet number of users": 0.020812991044127482,
+      "Wikipedia page views": 0.10467231318076053,
+      "Bitcoin supply": 0.9843600237570036,
+      "USD-CAD": 0.7666247886484472,
+      "Constant": 0.955770537019234,
+      "AR(1)": 7.141858215931052e-10,
+      "MA(1)": 1.4585436994396517e-05
+    },
+    "sigma": 0.03193494448648486,
+    "sigma_se": 0.0022308743590794804,
+    "llf": 874.1473301056656,
+    "n": 434,
+    "bic": -1681.4911703362266
+  }
+}
