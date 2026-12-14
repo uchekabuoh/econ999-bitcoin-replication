@@ -44,8 +44,6 @@ LEVELS = {
 }
 
 # Table 4 regressors (all enter in first differences), in the paper's order.
-# NOTE: the original do-file used "R2", which in Data.dta is the Bank of Canada overnight money
-# market financing rate (not the square of the bond yield). Table 4 is reproduced exactly with it.
 ARMAX_REGRESSORS = {
     "Real return bond yield, long-term": "R",
     "Overnight money market financing rate": "R2",
