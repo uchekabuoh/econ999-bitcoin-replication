@@ -1,0 +1,357 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,threeparttable,dcolumn}
+\usepackage{graphicx,subcaption}
+\usepackage{setspace}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\onehalfspacing
+\newcolumntype{d}[1]{D{.}{.}{#1}}
+
+\title{Monetary Policy and Bitcoin Returns:\\ Evidence from Canada during the COVID-19 Pandemic\thanks{Directed research project (ECON 999), Department of Economics, University of Alberta. First version: June 2025; this version: December 2026. Email: \href{mailto:lawrencekabuoh@gmail.com}{lawrencekabuoh@gmail.com}. Code and data that reproduce every table and figure are available in the accompanying replication package.}}
+\author{Uchechukwu Lawrence Kabuoh\\ \small Department of Economics, University of Alberta}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This paper asks whether Canadian monetary policy affected Bitcoin returns during the COVID-19 pandemic. A consumption-based asset pricing model motivates an inverse relationship between the risk-free rate and asset prices. I estimate ARIMA and ARMAX models on daily data from March 2020 to May 2023, measuring the policy-driven interest rate with the Bank of Canada's long-term real return bond yield and the overnight money market financing rate, and controlling for the prices of other crypto-assets, investor attention, wallet adoption, Bitcoin supply and the USD-CAD exchange rate. I find no statistically significant effect of either rate on Bitcoin returns. The confidence interval is wide, however, and contains both zero and the effect implied by the model, so the data cannot distinguish between the two. Other crypto-asset prices and wallet-user growth are positively associated with returns. I discuss how identified, high-frequency policy surprises could sharpen these estimates.
+
+\medskip
+\noindent\textbf{JEL codes:} E52, G12, E44. \quad \textbf{Keywords:} monetary policy, Bitcoin, cryptocurrency, asset pricing, ARMAX, COVID-19.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The COVID-19 pandemic was followed by an unusually rapid monetary policy cycle in Canada. The Bank cut its policy rate to its effective lower bound in March 2020, held it there for two years, and then raised it by more than four percentage points between March 2022 and early 2023. Over the same period the price of Bitcoin rose roughly tenfold and then lost most of those gains. This paper asks whether the two are connected: did changes in Canadian interest rates move Bitcoin returns?
+
+The question matters for three reasons. First, crypto-assets have become a meaningful part of household portfolios, and their sensitivity to interest rates determines how monetary policy affects household wealth through a channel that central banks do not directly target. Limited and changing participation in asset markets can also amplify price volatility \citep{allen1994limited}, which makes the response of a young, volatile market to policy especially relevant. Third, the answer bears on a long-running debate about whether Bitcoin behaves like a speculative risk asset, a hedge, or neither \citep{choi2022bitcoin,karau2023monetary}.
+
+I focus on Bitcoin because it dominates the crypto market: at the time of writing (June 2025) it accounted for 63.15\% of total crypto-asset market capitalization, according to CoinMarketCap.\footnote{Bitcoin dominance is Bitcoin's share of total crypto-asset market capitalization. Source: \url{https://coinmarketcap.com/charts/bitcoin-dominance/}.} I use the Bank of Canada's long-term real return bond yield as the interest-rate measure. Monetary policy shocks are strong predictors of long-term real rates \citep{hanson2015monetary,gurkaynak2005sensitivity}, so movements in this yield carry information about policy, and, unlike the policy rate, it is observed daily.
+
+The empirical approach has two steps. I first fit a univariate ARIMA model to Bitcoin log prices to characterize the time-series behaviour of returns (Section~\ref{sec:arima}). I then add the bond yield and a set of demand and supply controls in an ARMAX model (Section~\ref{sec:armax}). The main finding is that the bond yield has no statistically significant effect on Bitcoin returns. Because the confidence interval also contains the effect implied by the asset pricing model, I interpret this as an absence of evidence rather than evidence of no effect, and I outline in Section~\ref{sec:conclusion} how a design based on identified policy surprises could resolve it.
+
+The paper proceeds as follows. Section~\ref{sec:lit} reviews related literature. Section~\ref{sec:theory} presents the theoretical framework, Section~\ref{sec:econometrics} the econometric models, and Section~\ref{sec:data} the data and the policy environment. Section~\ref{sec:results} reports the results, and Section~\ref{sec:conclusion} discusses limitations and concludes.
+
+\section{Related literature}\label{sec:lit}
+
+\paragraph{Monetary policy and asset prices.} Central bank communication moves asset prices: \citet{schmeling2025tone} construct a measure of the tone of European Central Bank statements and show that it predicts returns on the EuroStoxx 50, the MSCI EMU index and ten MSCI country indices. In commodity markets, \citet{arora2011asset} shows that a model in which oil suppliers respond to interest-rate changes matches observed price volatility better than a model without that response. On the theoretical side, \citet{gali2014monetary} shows that when asset prices contain a rational bubble, raising interest rates in response to a growing bubble increases, rather than dampens, the bubble's volatility. Long-term interest rates, which matter most for asset valuation, respond strongly to monetary policy news \citep{gurkaynak2005sensitivity,hanson2015monetary}.
+
+\paragraph{Asset markets during the pandemic.} Several studies document how the pandemic changed asset-price behaviour. Using global data, \citet{saito2021asset} find that asset prices recovered rapidly only where lockdown policies were not stringent enough to reduce new COVID-19 cases. \citet{xu2022canadian} estimates a time-varying volatility model on the S\&P/TSX Composite Index and attributes the rise in expected volatility in Canada in early 2020 to the pandemic. \citet{kanamura2022timing} uses a regime-switching volatility model to show that the timing of volatility shifts differed across equity indices and commodities. \citet{gormsen2020coronavirus} find, for the European Union, the United States and Japan, that monetary policy news raised long-term growth expectations but had little effect on short-term expectations. \citet{ling2020first} find a consistently negative effect of COVID-19 on commercial real-estate returns, and \citet{cox2020what} show that Federal Reserve announcements altered the pricing of stock market risk. Across 37 countries, \citet{wei2021impact} find that the pandemic weakened the transmission of monetary policy to government bond, stock, exchange-rate and credit default swap markets.
+
+\paragraph{Monetary policy and crypto-assets.} The evidence on crypto-assets is more recent. Using a structural vector autoregression, \citet{karau2023monetary} finds that Bitcoin prices did not respond to US monetary policy in earlier years but began to do so in late 2020. \citet{choi2022bitcoin} confirm Bitcoin's inflation-hedging property but find that its price falls after financial uncertainty shocks, rejecting the claim that it is a safe haven. Using multifractal detrended fluctuation analysis, \citet{mnif2020cryptocurrency} find that the pandemic increased the efficiency of the cryptocurrency market. Investor attention, measured by internet search and Wikipedia activity, is closely related to Bitcoin prices \citep{kristoufek2013bitcoin}.
+
+\paragraph{Contribution.} Existing evidence on monetary policy and crypto-assets is largely based on US policy. This paper provides Canadian evidence for the pandemic period, using a daily, policy-sensitive interest rate and controls for the main drivers of crypto-asset demand and supply.
+
+\section{Theoretical framework}\label{sec:theory}
+
+I use the consumption-based capital asset pricing model (CCAPM) to motivate the relationship between interest rates and asset prices \citep{breeden1989empirical,lettau2001resurrecting,chen2003risk}. An investor chooses the quantity $\psi$ of an asset to solve
+\begin{equation}\label{eq:problem}
+\max_{\psi}\; u(c_t) + \mathbb{E}_t\!\left[\beta\, u(c_{t+1})\right]
+\quad\text{subject to}\quad c_t = e_t - p_t\psi,\qquad c_{t+1} = e_{t+1} + x_{t+1}\psi,
+\end{equation}
+where $u(\cdot)$ is increasing and concave, $\beta$ is the subjective discount factor, $e_t$ is the endowment, $p_t$ is the asset price and $x_{t+1}$ is its payoff. The first-order condition (Appendix~\ref{app:ccapm}) gives the standard pricing equation
+\begin{equation}\label{eq:pricing}
+p_t = \mathbb{E}_t\!\left[m_{t+1}x_{t+1}\right],\qquad m_{t+1}=\beta\frac{u'(c_{t+1})}{u'(c_t)},
+\end{equation}
+which can be written as $p_t = \mathbb{E}_t[x_{t+1}]/R^f_t + \operatorname{Cov}_t(m_{t+1},x_{t+1})$, where $R^f_t = 1/\mathbb{E}_t[m_{t+1}]$ is the gross risk-free rate. Following common practice, I allow the risk-free rate to vary over time. Abstracting from the risk-adjustment term (as under risk neutrality),
+\begin{equation}\label{eq:price}
+p_t = \frac{\mathbb{E}_t[x_{t+1}]}{R^f_t}
+\quad\Longrightarrow\quad
+\log p_t = \log \mathbb{E}_t[x_{t+1}] - \log R^f_t,
+\end{equation}
+so that, holding the expected payoff fixed,
+\begin{equation}\label{eq:elasticity}
+\frac{\partial \log p_t}{\partial \log R^f_t} = -1.
+\end{equation}
+
+An unexpected one-unit increase in $\log R^f_t$ therefore lowers $\log p_t$ by one unit. Because $\log R^f_t \approx r^f_t$ for small net rates, a one-percentage-point increase in the risk-free rate lowers the log price by about 0.01. In first differences, the model predicts a coefficient of roughly $-0.01$ on the change in an interest rate measured in percentage points. I use this benchmark when interpreting the estimates in Section~\ref{sec:armax}. The framework is deliberately simple: Bitcoin's price is also driven by demand and supply forces outside the model, which the empirical specification controls for.
+
+\section{Econometric models}\label{sec:econometrics}
+
+\subsection{ARIMA}\label{sec:arima-model}
+
+Autoregressive integrated moving average (ARIMA) models are widely used to model and forecast asset prices \citep{junior2014arima,wadi2018predicting}. Let $y_t=\log p_t$. If $y_t$ has a unit root, I model its $d$-th difference, $\Delta^d y_t$, as an ARMA($p,q$) process:
+\begin{equation}\label{eq:arima}
+\Delta^d y_t = a_0 + \sum_{i=1}^{p} a_i\,\Delta^d y_{t-i} + \varepsilon_t + \sum_{j=1}^{q} b_j\,\varepsilon_{t-j},
+\end{equation}
+where $a_0$ is a constant, $a_i$ are the autoregressive coefficients, $b_j$ are the moving-average coefficients and $\varepsilon_t$ is white noise. With $d=1$, $\Delta y_t$ is the daily log return.
+
+The order of integration $d$ is chosen with the augmented Dickey--Fuller (ADF) test: the series is differenced until the null hypothesis of a unit root is rejected. Candidate values of $p$ and $q$ are identified from the autocorrelation function (ACF) and partial autocorrelation function (PACF) of the differenced series, and the final specification is chosen by the Schwarz Bayesian information criterion (BIC), $\text{BIC} = k\ln n - 2\ln\hat{L}$, where $k$ is the number of estimated parameters, $n$ the number of observations and $\hat L$ the maximized likelihood. Lower BIC is preferred.
+
+\subsection{ARMAX}\label{sec:armax-model}
+
+The ARMAX model adds exogenous regressors to the ARMA structure. Time-series models of this kind have been applied to crypto-asset returns by \citet{malladi2021time} and \citet{caporale2019bitcoin}. The specification is
+\begin{equation}\label{eq:armax}
+\Delta y_t = \gamma_0 + \sum_{k=1}^{K} \delta_k\, \Delta X_{kt} + u_t,\qquad
+u_t = \phi_1 u_{t-1} + \nu_t + \theta_1 \nu_{t-1},
+\end{equation}
+where $\Delta X_{kt}$ are the first differences of the regressors and $\nu_t$ is white noise. All variables enter in first differences because their levels are non-stationary. The coefficient of interest is the one on the long-term real return bond yield. I also include the change in the Bank of Canada's overnight money market financing rate, which tracks the policy rate directly.
+
+\paragraph{Control variables.} The controls capture the demand and supply forces that the theoretical model abstracts from.
+\begin{itemize}
+\item \textit{Average price of other crypto-assets.} A rise in the prices of other crypto-assets may spill over into demand for Bitcoin.
+\item \textit{Number of My Wallet users.} Growth in users of the Blockchain.com My Wallet service measures adoption, which should raise demand for Bitcoin.
+\item \textit{Wikipedia page views for Bitcoin.} Page views measure public attention to Bitcoin, which is closely related to its price \citep{kristoufek2013bitcoin}.
+\item \textit{Bitcoin supply.} The number of bitcoins in circulation measures aggregate supply.
+\item \textit{USD-CAD exchange rate.} A fall in the US-dollar price of one Canadian dollar indicates Canadian-dollar depreciation; the exchange rate captures Canadian macroeconomic conditions and the translation of USD-denominated crypto prices into Canadian dollars.
+\end{itemize}
+
+\paragraph{Estimation and inference.} Both models are estimated by maximum likelihood. Standard errors are robust to misspecification of the error distribution (quasi-maximum likelihood, reported by Stata as ``semi-robust''). Coefficients are tested against zero with $z$-statistics, $z=\hat\beta/\widehat{\text{se}}(\hat\beta)$, compared with standard normal critical values.
+
+\section{Data and policy environment}\label{sec:data}
+
+\subsection{Data}
+
+All series are daily and cover March 2020 to May 2023, the period between the World Health Organization's declaration of the COVID-19 pandemic and the end of the global health emergency. Table~\ref{tab:sources} lists the variables and sources. Crypto-asset prices are in Canadian dollars. The average price of other crypto-assets is the simple average of the closing prices of the twelve crypto-assets available in Canadian dollars from the \texttt{yfinance} Python package: Cardano, Bitcoin Cash, BNB, Dogecoin, Ethereum, Hedera, Chainlink, TRON, USD Coin, Tether, Stellar and XRP.
+
+\begin{table}[htbp]\centering\small
+\caption{Variables and sources}\label{tab:sources}
+\begin{tabular}{p{4.6cm}p{2.0cm}p{7.6cm}}
+\toprule
+Variable & Units & Source \\
+\midrule
+Bitcoin closing price & log CAD & \texttt{yfinance} (Python) \\
+Average price of other crypto-assets & CAD & \texttt{yfinance} (Python); twelve assets listed in the text \\
+Real return bond yield, long-term & percent & Bank of Canada, \href{https://www.bankofcanada.ca/rates/interest-rates/lookup-bond-yields/}{bond yields} \\
+Overnight money market financing rate & percent & Bank of Canada, interest rates \\
+My Wallet number of users & log & Nasdaq Data Link (Blockchain.com) \\
+Bitcoin supply & log & Nasdaq Data Link (Blockchain.com) \\
+Wikipedia page views, ``Bitcoin'' & log & Wikimedia \href{https://pageviews.wmcloud.org/}{Pageviews Analysis} \\
+USD-CAD exchange rate & USD per CAD & \texttt{yfinance} (Python) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Bank of Canada does not publish bond yields on weekends or holidays, and exchange rates are also unavailable on those days, so the dataset contains gaps although crypto-assets trade every day. Table~\ref{tab:summary} summarizes the 605 days on which all series are observed. Figures~\ref{fig:rates} and~\ref{fig:series} plot the series, where $T$ indexes calendar days from the start of the sample. A daily return is defined only when the previous calendar day is also observed, so 434 daily returns enter estimation; the Kalman filter used in estimation handles the missing days.
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}
+\caption{Summary statistics}\label{tab:summary}
+\begin{tabular}{lccccc}
+\toprule
+ & Obs. & Mean & Std.\ dev. & Skewness & Kurtosis \\
+\midrule
+Real return bond yield, long-term (\%) & 605 & 0.4802 & 0.5798 & 0.4491 & 1.7203 \\
+Bitcoin price (log) & 605 & 10.3793 & 0.5968 & $-0.4400$ & 2.1671 \\
+Average price of other crypto-assets (CAD) & 605 & 252.5916 & 152.8706 & 0.4818 & 2.4021 \\
+My Wallet number of users (log) & 605 & 18.0820 & 0.2016 & $-0.8863$ & 2.2898 \\
+Wikipedia page views (log) & 605 & 9.1716 & 0.5424 & 0.8078 & 2.9255 \\
+Bitcoin supply (log) & 605 & 16.7513 & 0.0167 & $-0.0288$ & 1.8523 \\
+USD-CAD & 605 & 0.7677 & 0.0300 & $-0.2028$ & 2.2317 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Note:} Daily data, March 2020 to May 2023, on days when all series are observed.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Policy environment}
+
+The Bank of Canada implements monetary policy by setting a target for the overnight rate. Figure~\ref{fig:rates}(b) plots the monthly Bank Rate, the upper limit of the operating band, which during this period sat 25 basis points above the target. The Bank Rate fell to 0.5\% in April 2020 and stayed there until February 2022. It then rose to 0.75\% in March 2022, 1.25\% in April--May 2022, 1.75\% in June, 2.75\% in July--August, 3.50\% in September--October, 4\% in November, 4.50\% in December 2022--January 2023, and 4.75\% from February to May 2023.
+
+The policy rate changes only on announcement dates, so at a daily frequency it is constant on most days and provides little variation. I therefore use the long-term real return bond yield (Figure~\ref{fig:rates}(a)), which moves daily and responds strongly to monetary policy \citep{hanson2015monetary}. Its movements also reflect other news, so the estimates below capture the association between Bitcoin returns and a policy-sensitive interest rate, not the causal effect of policy alone. Section~\ref{sec:conclusion} returns to this point.
+
+\begin{figure}[htbp]\centering
+\begin{subfigure}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/fig01.pdf}
+\caption{Long-term real return bond yield (daily)}
+\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/fig08.pdf}
+\caption{Bank Rate (monthly)}
+\end{subfigure}
+\caption{Interest rates, March 2020 to May 2023}\label{fig:rates}
+\par\smallskip{\footnotesize\textit{Source:} Bank of Canada.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{subfigure}{0.32\textwidth}\centering\includegraphics[width=\linewidth]{figures/fig02.pdf}\caption{Bitcoin price (log CAD)}\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}\centering\includegraphics[width=\linewidth]{figures/fig03.pdf}\caption{Other crypto prices (CAD)}\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}\centering\includegraphics[width=\linewidth]{figures/fig04.pdf}\caption{My Wallet users (log)}\end{subfigure}
+\medskip
+\begin{subfigure}{0.32\textwidth}\centering\includegraphics[width=\linewidth]{figures/fig05.pdf}\caption{Wikipedia page views (log)}\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}\centering\includegraphics[width=\linewidth]{figures/fig06.pdf}\caption{Bitcoin supply (log)}\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}\centering\includegraphics[width=\linewidth]{figures/fig07.pdf}\caption{USD-CAD}\end{subfigure}
+\caption{Bitcoin price and control variables}\label{fig:series}
+\par\smallskip{\footnotesize\textit{Sources:} see Table~\ref{tab:sources}. $T$ indexes calendar days from March 2020.}
+\end{figure}
+
+\section{Results}\label{sec:results}
+
+\subsection{ARIMA model}\label{sec:arima}
+
+The ADF test on the log Bitcoin price gives a $p$-value of 0.4995, so the null hypothesis of a unit root cannot be rejected. For the first difference (the log return), the $p$-value is below 0.001 and the unit-root null is rejected. I therefore set $d=1$.
+
+The ACF and PACF of log returns (Figure~\ref{fig:acf}) show their largest spikes at lag 1, although these are small in magnitude. I therefore compare ARIMA(0,1,0), a random walk with drift, with ARIMA(1,1,1). Table~\ref{tab:arima} reports both. The BIC is lower for ARIMA(0,1,0), so it is the preferred univariate model. The drift term is small and not statistically significant, so Bitcoin's past returns contain little information about its future returns over this period. The AR and MA coefficients in ARIMA(1,1,1) are individually significant, but they have opposite signs and similar magnitudes ($-0.80$ and $0.67$). Their effects largely cancel, which is why the extra parameters do not improve the BIC.
+
+\begin{figure}[htbp]\centering
+\begin{subfigure}{0.49\textwidth}\centering\includegraphics[width=\linewidth]{figures/fig09.pdf}\caption{Autocorrelation function}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering\includegraphics[width=\linewidth]{figures/fig10.pdf}\caption{Partial autocorrelation function}\end{subfigure}
+\caption{Autocorrelations of Bitcoin log returns}\label{fig:acf}
+\par\smallskip{\footnotesize\textit{Note:} Shaded areas are 95\% confidence bands (Bartlett's formula for the ACF; $1/\sqrt{n}$ for the PACF).}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}
+\caption{Univariate models of Bitcoin log returns}\label{tab:arima}
+\begin{tabular}{lcc}
+\toprule
+ & ARIMA(0,1,0) & ARIMA(1,1,1) \\
+\midrule
+Constant & 0.0018 & 0.0016 \\
+ & (0.0021) & (0.0020) \\
+AR(1) & & $-0.8032^{***}$ \\
+ & & (0.1138) \\
+MA(1) & & $0.6744^{***}$ \\
+ & & (0.1365) \\
+$\sigma$ & 0.0445 & 0.0434 \\
+ & (0.0056) & (0.0056) \\
+\midrule
+BIC & $-1457.69$ & $-1456.30$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Note:} Dependent variable is the daily log return. Robust (quasi-maximum likelihood) standard errors in parentheses. $\sigma$ is the standard deviation of the white-noise disturbance. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{ARMAX model}\label{sec:armax}
+
+Table~\ref{tab:armax} reports the ARMAX estimates. The coefficient on the change in the real return bond yield is $-0.055$, with a standard error of $0.067$, and is not statistically significant. The change in the overnight money market financing rate, a direct measure of the policy rate, has a small positive coefficient (0.014, standard error 0.010) that is also not significant. Taken at face value, the point estimate implies that a one-percentage-point increase in the yield lowers Bitcoin's return by about 5.5\%, but the 95\% confidence interval, $[-0.187, 0.077]$, is wide. It contains zero and also the value of about $-0.01$ implied by the CCAPM benchmark in Section~\ref{sec:theory}. The data therefore cannot distinguish between no effect and the effect predicted by the model.
+
+The demand-side controls are informative. A one-dollar increase in the average price of other crypto-assets is associated with a 0.19\% higher daily Bitcoin return ($p<0.01$). A 1\% increase in My Wallet users is associated with a 5.8\% higher return ($p<0.05$), and a 1\% increase in Wikipedia page views with a 0.02\% higher return ($p<0.1$). Bitcoin supply and the USD-CAD exchange rate have no statistically significant effect. The supply coefficient is very imprecisely estimated, which is unsurprising because supply grows along a nearly deterministic schedule and so has almost no day-to-day variation.
+
+As in the univariate model, the AR and MA coefficients are individually significant but have opposite signs and similar magnitudes ($-0.86$ and $0.76$). This near-cancellation suggests that the ARMA(1,1) error structure is close to being over-parameterized. Re-estimating the model with a simpler error structure would be a useful robustness check.
+
+\begin{table}[htbp]\centering\small
+\begin{threeparttable}
+\caption{ARMAX model of Bitcoin log returns}\label{tab:armax}
+\begin{tabular}{lc}
+\toprule
+ & Estimate \\
+\midrule
+Real return bond yield, long-term & $-0.0552$ \\
+ & (0.0673) \\
+Overnight money market financing rate & 0.0137 \\
+ & (0.0098) \\
+Average price of other crypto-assets & $0.00186^{***}$ \\
+ & (0.00020) \\
+My Wallet number of users & $5.7646^{**}$ \\
+ & (2.4951) \\
+Wikipedia page views & $0.0233^{*}$ \\
+ & (0.0141) \\
+Bitcoin supply & $-4.2767$ \\
+ & (219.6048) \\
+USD-CAD & $-0.1177$ \\
+ & (0.3967) \\
+Constant & $-0.0005$ \\
+ & (0.0096) \\
+AR(1) & $-0.8614^{***}$ \\
+ & (0.0924) \\
+MA(1) & $0.7551^{***}$ \\
+ & (0.1081) \\
+$\sigma$ & 0.0319 \\
+ & (0.0059) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textit{Note:} Dependent variable is the daily log return. All regressors enter in first differences; variables marked log in Table~\ref{tab:sources} are differenced in logs. Robust (quasi-maximum likelihood) standard errors in parentheses. $\sigma$ is the standard deviation of the white-noise disturbance. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Discussion and conclusion}\label{sec:conclusion}
+
+This paper examined whether Canadian interest rates, as reflected in the Bank of Canada's long-term real return bond yield, affected Bitcoin returns during the COVID-19 pandemic. I find no statistically significant effect. Bitcoin returns are instead associated with the prices of other crypto-assets, adoption and public attention, consistent with a market driven mainly by crypto-specific demand.
+
+These results should be read with their limitations in mind. First, the bond yield is a proxy: it responds to monetary policy but also to inflation expectations, risk premia and global rates, so the estimates are associations rather than causal effects of policy. Second, the estimates are imprecise, and the confidence interval contains the effect predicted by theory, so the test has little power. Third, Bitcoin trades globally and is priced mainly in US dollars, so Federal Reserve policy may dominate any Canadian effect \citep{karau2023monetary}. Fourth, gaps on non-trading days remove weekend observations, when a large share of crypto trading takes place.
+
+Each limitation points to a direction for future work. Identifying Bank of Canada policy surprises from high-frequency changes in interest rates around announcements, following \citet{gurkaynak2005sensitivity}, would isolate the policy component and sharpen the estimates, and including US surprises would separate Canadian from US policy. Modelling volatility with GARCH-type models \citep{andersen2006volatility}, estimating effects across the return distribution with quantile methods, and testing Granger causality would show whether policy affects risk rather than average returns. Extending the analysis to an index of crypto-assets would test whether the findings are specific to Bitcoin.
+
+For policy, the results suggest that the Bank of Canada's influence on crypto-asset prices during the pandemic was, at most, modest relative to crypto-specific factors. Any assessment of monetary policy's reach into these markets should rest on identified policy shocks rather than on broad interest-rate movements.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\small
+
+\bibitem[Allen and Gale(1994)]{allen1994limited} Allen, F. and Gale, D. (1994). Limited market participation and volatility of asset prices. \textit{American Economic Review}, 84(4):933--955.
+
+\bibitem[Andersen et~al.(2006)]{andersen2006volatility} Andersen, T.~G., Bollerslev, T., Christoffersen, P.~F. and Diebold, F.~X. (2006). Volatility and correlation forecasting. In \textit{Handbook of Economic Forecasting}, vol.~1, 777--878. Elsevier.
+
+\bibitem[Arora(2011)]{arora2011asset} Arora, V. (2011). Asset value, interest rates and oil price volatility. \textit{Economic Record}, 87:45--55.
+
+\bibitem[Breeden et~al.(1989)]{breeden1989empirical} Breeden, D.~T., Gibbons, M.~R. and Litzenberger, R.~H. (1989). Empirical tests of the consumption-oriented CAPM. \textit{Journal of Finance}, 44(2):231--262.
+
+\bibitem[Caporale et~al.(2019)]{caporale2019bitcoin} Caporale, G.~M., Plastun, A. and Oliinyk, V. (2019). Bitcoin fluctuations and the frequency of price overreactions. \textit{Financial Markets and Portfolio Management}, 33:109--131.
+
+\bibitem[Chen(2003)]{chen2003risk} Chen, M.-H. (2003). Risk and return: CAPM and CCAPM. \textit{Quarterly Review of Economics and Finance}, 43(2):369--393.
+
+\bibitem[Choi and Shin(2022)]{choi2022bitcoin} Choi, S. and Shin, J. (2022). Bitcoin: An inflation hedge but not a safe haven. \textit{Finance Research Letters}, 46:102379.
+
+\bibitem[Cox et~al.(2020)]{cox2020what} Cox, J., Greenwald, D.~L. and Ludvigson, S.~C. (2020). What explains the COVID-19 stock market? NBER Working Paper No.~27784.
+
+\bibitem[Gal\'{\i}(2014)]{gali2014monetary} Gal\'{\i}, J. (2014). Monetary policy and rational asset price bubbles. \textit{American Economic Review}, 104(3):721--752.
+
+\bibitem[Gormsen and Koijen(2020)]{gormsen2020coronavirus} Gormsen, N.~J. and Koijen, R.~S.~J. (2020). Coronavirus: Impact on stock prices and growth expectations. \textit{Review of Asset Pricing Studies}, 10(4):574--597.
+
+\bibitem[G\"urkaynak et~al.(2005)]{gurkaynak2005sensitivity} G\"urkaynak, R.~S., Sack, B. and Swanson, E. (2005). The sensitivity of long-term interest rates to economic news: Evidence and implications for macroeconomic models. \textit{American Economic Review}, 95(1):425--436.
+
+\bibitem[Hanson and Stein(2015)]{hanson2015monetary} Hanson, S.~G. and Stein, J.~C. (2015). Monetary policy and long-term real rates. \textit{Journal of Financial Economics}, 115(3):429--448.
+
+\bibitem[Junior et~al.(2014)]{junior2014arima} Junior, P.~R., Salomon, F.~L.~R. and de Oliveira Pamplona, E. (2014). ARIMA: An applied time series forecasting model for the Bovespa stock index. \textit{Applied Mathematics}, 5(21):3383--3391.
+
+\bibitem[Kanamura(2022)]{kanamura2022timing} Kanamura, T. (2022). Timing differences in the impact of Covid-19 on price volatility between assets. \textit{Finance Research Letters}, 46:102401.
+
+\bibitem[Karau(2023)]{karau2023monetary} Karau, S. (2023). Monetary policy and Bitcoin. \textit{Journal of International Money and Finance}, 137:102880.
+
+\bibitem[Kristoufek(2013)]{kristoufek2013bitcoin} Kristoufek, L. (2013). BitCoin meets Google Trends and Wikipedia: Quantifying the relationship between phenomena of the Internet era. \textit{Scientific Reports}, 3:3415.
+
+\bibitem[Lettau and Ludvigson(2001)]{lettau2001resurrecting} Lettau, M. and Ludvigson, S. (2001). Resurrecting the (C)CAPM: A cross-sectional test when risk premia are time-varying. \textit{Journal of Political Economy}, 109(6):1238--1287.
+
+\bibitem[Ling et~al.(2020)]{ling2020first} Ling, D.~C., Wang, C. and Zhou, T. (2020). A first look at the impact of COVID-19 on commercial real estate prices: Asset-level evidence. \textit{Review of Asset Pricing Studies}, 10(4):669--704.
+
+\bibitem[Malladi and Dheeriya(2021)]{malladi2021time} Malladi, R.~K. and Dheeriya, P.~L. (2021). Time series analysis of cryptocurrency returns and volatilities. \textit{Journal of Economics and Finance}, 45(1):75--94.
+
+\bibitem[Mnif et~al.(2020)]{mnif2020cryptocurrency} Mnif, E., Jarboui, A. and Mouakhar, K. (2020). How the cryptocurrency market has performed during COVID 19? A multifractal analysis. \textit{Finance Research Letters}, 36:101647.
+
+\bibitem[Saito and Sakamoto(2021)]{saito2021asset} Saito, Y. and Sakamoto, J. (2021). Asset pricing during pandemic lockdown. \textit{Research in International Business and Finance}, 58:101449.
+
+\bibitem[Schmeling and Wagner(2025)]{schmeling2025tone} Schmeling, M. and Wagner, C. (2025). Does central bank tone move asset prices? \textit{Journal of Financial and Quantitative Analysis}, 60(1):36--67.
+
+\bibitem[Wadi et~al.(2018)]{wadi2018predicting} Wadi, S.~A., Almasarweh, M., Alsaraireh, A.~A. and Aqaba, J. (2018). Predicting closed price time series data using ARIMA model. \textit{Modern Applied Science}, 12(11):181--185.
+
+\bibitem[Wei and Han(2021)]{wei2021impact} Wei, X. and Han, L. (2021). The impact of COVID-19 pandemic on transmission of monetary policy to financial markets. \textit{International Review of Financial Analysis}, 74:101705.
+
+\bibitem[Xu(2022)]{xu2022canadian} Xu, D. (2022). Canadian stock market volatility under COVID-19. \textit{International Review of Economics \& Finance}, 77:159--169.
+
+\end{thebibliography}
+
+\appendix
+\section{Solving the consumption-based asset pricing model}\label{app:ccapm}
+
+Substituting the budget constraints in \eqref{eq:problem} into the objective gives
+\begin{equation}
+\max_{\psi}\; u(e_t - p_t\psi) + \mathbb{E}_t\!\left[\beta\, u(e_{t+1} + x_{t+1}\psi)\right].
+\end{equation}
+The first-order condition with respect to $\psi$ is
+\begin{equation}
+-p_t\, u'(c_t) + \mathbb{E}_t\!\left[\beta\, x_{t+1}\, u'(c_{t+1})\right] = 0
+\quad\Longrightarrow\quad
+p_t = \mathbb{E}_t\!\left[\beta\,\frac{u'(c_{t+1})}{u'(c_t)}\,x_{t+1}\right] = \mathbb{E}_t[m_{t+1}x_{t+1}],
+\end{equation}
+where $m_{t+1}=\beta u'(c_{t+1})/u'(c_t)$ is the stochastic discount factor. Applying the pricing equation to a risk-free asset with payoff $R^f_t$ and price 1 gives $\mathbb{E}_t[m_{t+1}] = 1/R^f_t$. Using $\mathbb{E}[mx] = \mathbb{E}[m]\mathbb{E}[x] + \operatorname{Cov}(m,x)$,
+\begin{equation}
+p_t = \frac{\mathbb{E}_t[x_{t+1}]}{R^f_t} + \operatorname{Cov}_t(m_{t+1},x_{t+1}).
+\end{equation}
+When the covariance term is zero, as under risk neutrality, this reduces to equation~\eqref{eq:price}.
+
+\end{document}
