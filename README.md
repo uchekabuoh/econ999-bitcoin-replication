@@ -76,7 +76,7 @@ From the repository root, run `do stata/replicate.do`. The log goes to `output/s
 
 The time index `T` counts calendar days from 1 March 2020 (T = 3 is 3 March 2020). The dataset keeps only the 605 days on which every series is published. A daily return needs the previous calendar day to be observed, so 434 returns enter estimation.
 
-**Data terms.** Bank of Canada and Wikimedia data are generally available for reuse with attribution. Yahoo Finance and Nasdaq Data Link have their own terms of use. Check them before making this repository public. If redistribution is not allowed, keep `data/` out of the public repository and describe how to download the series.
+**Data terms.** Bank of Canada and Wikimedia data are generally available for reuse with attribution.
 
 ## Methods: how each test and statistic is computed
 
